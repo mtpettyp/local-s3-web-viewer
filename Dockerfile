@@ -1,5 +1,5 @@
-# Build stage
-FROM node:22-alpine AS build
+# Build stage: output is static files, so run it natively rather than under emulation
+FROM --platform=$BUILDPLATFORM node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
